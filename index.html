@@ -382,7 +382,17 @@
   // 화면은 모든 광고에서 같습니다. ?t= 와 utm_content(광고 번호)는 신청 기록에 유입 광고를 남기는 데만 씁니다.
   // a: 딸이 엄마에게 (광고 1~4) / b: 2030 셀프 (5~6) / c: 엄마 셀프 (7~9)
   const params = new URLSearchParams(location.search);
-  const targetKey = ['a', 'b', 'c'].includes(params.get('t')) ? params.get('t') : '';
+  // 시험 모드: 주소에 test=1을 붙여 한 번 열면 그 브라우저의 기록은 계속 test로 남고, test=0으로 열면 풀립니다.
+  let isTest = params.get('test') === '1';
+  try {
+    if (params.get('test') === '1') localStorage.setItem('onelTest', '1');
+    if (params.get('test') === '0') localStorage.removeItem('onelTest');
+    isTest = localStorage.getItem('onelTest') === '1';
+  } catch (err) { /* 저장소를 못 쓰는 브라우저에서는 주소의 test 값만 따릅니다. */ }
+
+  const adNumber = params.get('utm_content') || '';
+  const adLabel = isTest ? 'test' + (adNumber && '-' + adNumber) : adNumber;
+  const targetKey = isTest ? 'test' : ['a', 'b', 'c'].includes(params.get('t')) ? params.get('t') : '';
 
   // 방문자 행동 기록. 방문마다 임의 번호만 붙이고 연락처 내용은 보내지 않습니다. 같은 행동은 방문당 한 번만 기록합니다.
   const visitId = Math.random().toString(36).slice(2, 10);
@@ -413,7 +423,7 @@
       mode: 'no-cors',
       keepalive: true,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ type: 'events', target: targetKey, utm_content: params.get('utm_content') || '', visitId, device: deviceName(), events })
+      body: JSON.stringify({ type: 'events', target: targetKey, utm_content: adLabel, visitId, device: deviceName(), events })
     }).catch(() => {});
   }
 
@@ -614,7 +624,7 @@
       contactValue: contactValue,
       utm_source: params.get('utm_source') || '',
       utm_campaign: params.get('utm_campaign') || '',
-      utm_content: params.get('utm_content') || '',
+      utm_content: adLabel,
       page: location.pathname,
       referrer: document.referrer || ''
     };
