@@ -211,7 +211,7 @@
       </div>
       <div class="hero-copy">
         <p class="eyebrow" id="heroEyebrow">1월 중순 오픈 · 단 7점 한정 판매</p>
-        <h1 id="heroTitle">흔한 브랜드 제품 말고,<br>내 체형에 꼭 맞춘 솔리테어 다이아 목걸이</h1>
+        <h1 id="heroTitle">흔한 브랜드 제품 말고,<br>내 체형에 꼭 맞춘<br>솔리테어 다이아 목걸이</h1>
         <p class="hero-sub" id="heroSub">누구에게나 똑같은 기성품은 그만.<br>나의 비율에 맞춘 길이·모양·컬러로 완성하는<br>14K 랩그로운 다이아몬드 목걸이, 59만 원부터.</p>
         <ul class="chips" aria-label="제품 요약">
           <li>14K</li>
@@ -379,45 +379,10 @@
   // Apps Script 웹앱 URL을 넣으면 신청 내용이 시트에 저장됩니다. 비워두면 저장되지 않으니 광고 집행 전 반드시 설정하세요.
   const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzKVO6E4MAeucf3X2MwqZ6C9BNGv0__wDwHd6cRI6-4bz_feqenf-k4nE8aMJc2W-ypkg/exec';
 
-  // 광고 URL의 ?t= 값에 따라 첫 화면 로망을 바꿉니다. a: 딸이 엄마에게 (광고 1~4) / b: 2030 셀프 (5~6) / c: 엄마 셀프 (7~9)
-  const TARGETS = {
-    a: {
-      eyebrow: '1월 중순 오픈 · 단 7점 한정 판매',
-      title: '흔한 브랜드 제품 말고,\n내 체형에 꼭 맞춘 솔리테어 다이아 목걸이',
-      sub: '누구에게나 똑같은 기성품은 그만.\n나의 비율에 맞춘 길이·모양·컬러로 완성하는\n14K 랩그로운 다이아몬드 목걸이, 59만 원부터.',
-      img: 'assets/hero-main.webp',
-      alt: 'ONEL 선물 패키지와 목걸이 박스',
-      pos: '50% 50%'
-    },
-    b: {
-      eyebrow: '나를 위한 첫 1캐럿',
-      title: '내 첫 다이아는 내가 고른다',
-      sub: '특별한 날을 기다리지 않고, 내 기준으로 고르는 하나. 매일 입는 옷에도 어울리는 크기로.',
-      img: 'assets/hero-main.webp',
-      alt: 'ONEL 선물 패키지와 목걸이 박스',
-      pos: '50% 50%'
-    },
-    c: {
-      eyebrow: '오늘은 나를 위한 시간',
-      title: '오늘은 엄마 말고, 나',
-      sub: '아이를 보내고 거울 앞에 선 아침, 누구 엄마가 아닌 나로 돌아가는 잠깐의 시간. 14K 랩그로운 다이아몬드 목걸이, 59만원부터.',
-      img: 'assets/hero-main.webp',
-      alt: 'ONEL 선물 패키지와 목걸이 박스',
-      pos: '50% 50%'
-    }
-  };
-
+  // 화면은 모든 광고에서 같습니다. ?t= 와 utm_content(광고 번호)는 신청 기록에 유입 광고를 남기는 데만 씁니다.
+  // a: 딸이 엄마에게 (광고 1~4) / b: 2030 셀프 (5~6) / c: 엄마 셀프 (7~9)
   const params = new URLSearchParams(location.search);
-  const targetKey = TARGETS[params.get('t')] ? params.get('t') : 'a';
-  const target = TARGETS[targetKey];
-
-  document.getElementById('heroEyebrow').textContent = target.eyebrow;
-  document.getElementById('heroTitle').textContent = target.title;
-  document.getElementById('heroSub').textContent = target.sub;
-  const heroImg = document.getElementById('heroImg');
-  heroImg.src = target.img;
-  heroImg.alt = target.alt;
-  heroImg.style.objectPosition = target.pos;
+  const targetKey = ['a', 'b', 'c'].includes(params.get('t')) ? params.get('t') : '';
 
   // Sheet controls
   const sheet = document.getElementById('sheet');
