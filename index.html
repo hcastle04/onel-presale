@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ONEL | 첫 1캐럿 사전알림</title>
+<meta name="description" content="ONEL 14K 랩그로운 다이아몬드 목걸이. 0.3캐럿 59만원부터, 1차 7점 한정. 사전알림을 신청해 오픈 소식을 가장 먼저 받아보세요.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+  :root {
+    --ink: #221A16;
+    --ink-2: #3D312B;
+    --cream: #F5F0E7;
+    --sand: #EADFCB;
+    --rose: #9C6A55;
+    --muted: #7A6D65;
+    --line: #E2D7C5;
+    --white: #FFFFFF;
+    --error: #A23B2C;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  }
+  body.is-locked { overflow: hidden; }
+  img { display: block; max-width: 100%; }
+  button, input { font: inherit; }
+  :focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+
+  .page { max-width: 480px; margin: 0 auto; }
+
+  /* Brand */
+  .brand { display: flex; justify-content: center; padding: 20px 0 6px; }
+  .wordmark { font-size: 15px; font-weight: 600; letter-spacing: .42em; margin-right: -.42em; }
+
+  /* Hero */
+  .hero-media { aspect-ratio: 4 / 5; background: #1F1A17; overflow: hidden; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-copy { padding: 28px 24px 36px; }
+  .eyebrow { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--rose); letter-spacing: .01em; }
+  h1 { margin: 0; font-size: 30px; line-height: 1.3; font-weight: 800; letter-spacing: -.02em; white-space: pre-line; }
+  .hero-sub { margin: 14px 0 0; font-size: 16px; color: var(--ink-2); white-space: pre-line; }
+  .chips { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { font-size: 13px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink-2); }
+
+  /* Sections */
+  .section { padding: 48px 24px; }
+  .section.alt { background: #EFE7D9; }
+  h2 { margin: 0 0 12px; font-size: 22px; line-height: 1.38; font-weight: 800; letter-spacing: -.01em; }
+  .lead { margin: 0; font-size: 15px; color: var(--ink-2); }
+
+  /* Spec list */
+  .specs { margin: 20px 0 0; padding: 4px 18px; background: var(--white); border-radius: 18px; }
+  .specs div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .specs div:last-child { border-bottom: 0; }
+  .specs dt { font-size: 14px; color: var(--muted); }
+  .specs dd { margin: 0; font-size: 15px; font-weight: 600; }
+
+  /* Certification cards */
+  .certs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .certs figure { margin: 0; padding: 10px; background: var(--white); border-radius: 14px; }
+  .certs img { width: 100%; height: 200px; object-fit: contain; background: var(--sand); border-radius: 8px; }
+  .certs figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+  .note { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+
+  /* Size prices */
+  .sub-title { margin: 28px 0 0; font-size: 16px; font-weight: 700; }
+  .sizes { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .size { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 8px 14px; background: var(--white); border-radius: 14px; text-align: center; overflow: hidden; }
+  .size img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 52% 50%; border-radius: 10px; margin-bottom: 8px; }
+  .size-carat { font-size: 14px; color: var(--muted); }
+  .size-price { font-size: 17px; font-weight: 800; }
+
+  /* Dark section */
+  .section.dark { background: var(--ink); color: var(--cream); }
+  .section.dark h2 { color: var(--cream); }
+  .section.dark .lead { color: #D8CCBB; }
+  .tags { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { font-size: 14px; padding: 8px 14px; border: 1px solid #5A4A41; border-radius: 999px; color: var(--cream); }
+  .wear-collage { display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; height: 220px; margin-top: 20px; border-radius: 14px; overflow: hidden; }
+  .wear-collage img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .wear-collage img:first-child { grid-row: 1 / span 2; }
+
+  /* Purchase info */
+  .info-list { list-style: none; margin: 18px 0 0; padding: 0; }
+  .info-list li {
+    display: flex; justify-content: space-between; gap: 12px; padding: 13px 0;
+    border-bottom: 1px solid var(--line); font-size: 15px;
+  }
+  .info-list li span:first-child { color: var(--muted); }
+  .info-list li span:last-child { font-weight: 700; text-align: right; }
+
+  /* Closing */
+  .closing { background: var(--ink); color: var(--cream); text-align: center; padding: 60px 24px; }
+  .closing h2 { margin-bottom: 12px; }
+  .closing p { margin: 0 auto; max-width: 360px; color: #D8CCBB; font-size: 15px; }
+
+  footer { padding: 28px 24px 40px; font-size: 12px; line-height: 1.6; color: var(--muted); text-align: center; }
+
+  /* Floating CTA */
+  .cta-bar {
+    position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 100%; max-width: 480px; z-index: 20;
+    padding: 18px 16px calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(245, 240, 231, 0), var(--cream) 34%);
+  }
+  .cta-btn {
+    width: 100%; height: 60px; border: 0; border-radius: 16px;
+    background: var(--ink); color: var(--cream); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    box-shadow: 0 12px 28px rgba(34, 26, 22, .28);
+    font-size: 17px; font-weight: 700; line-height: 1.2;
+  }
+  .cta-btn small { font-size: 12px; font-weight: 500; opacity: .82; }
+  .cta-btn:active { transform: scale(.99); }
+
+  /* Overlay and bottom sheet */
+  .overlay {
+    position: fixed; inset: 0; z-index: 30; background: rgba(20, 15, 12, .5);
+    opacity: 0; pointer-events: none; transition: opacity .25s ease;
+  }
+  .overlay.is-open { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed; left: 50%; bottom: 0; z-index: 40;
+    width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto;
+    padding: 12px 22px calc(24px + env(safe-area-inset-bottom));
+    background: var(--cream); border-radius: 24px 24px 0 0;
+    transform: translate(-50%, 102%); visibility: hidden;
+    transition: transform .32s cubic-bezier(.2, .8, .2, 1), visibility .32s;
+  }
+  .sheet.is-open { transform: translate(-50%, 0); visibility: visible; }
+  .grip { width: 44px; height: 4px; margin: 0 auto 16px; border-radius: 4px; background: var(--line); }
+  .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .sheet-head h2 { font-size: 21px; margin-bottom: 6px; }
+  .sheet-head p { margin: 0; font-size: 14px; color: var(--ink-2); }
+  .close-btn {
+    flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%;
+    background: var(--white); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer;
+  }
+
+  form fieldset { margin: 0; padding: 0; border: 0; }
+  legend { padding: 0; margin: 22px 0 12px; font-size: 16px; font-weight: 700; }
+  .opt {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding: 14px;
+    background: var(--white); border: 1.5px solid var(--line); border-radius: 14px;
+    font-size: 15px; cursor: pointer;
+  }
+  .opt input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--ink); }
+  .opt:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .chip-grid .opt { position: relative; justify-content: center; margin-bottom: 0; padding: 14px 8px; text-align: center; }
+  .chip-grid .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .chip-grid .opt:focus-within { outline: 3px solid var(--rose); outline-offset: 2px; }
+  .field-label { display: block; margin: 22px 0 8px; font-size: 16px; font-weight: 700; }
+  .field-input {
+    width: 100%; height: 54px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 14px;
+    background: var(--white); color: var(--ink); font-size: 17px;
+  }
+  .field-input:focus { outline: none; border-color: var(--ink); }
+  .field-input:disabled { background: #F3EEE6; color: var(--muted); cursor: not-allowed; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 22px; font-size: 14px; }
+  .consent input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--ink); }
+  details { margin: 8px 0 0 30px; font-size: 13px; color: var(--muted); }
+  details summary { cursor: pointer; }
+  details p { margin: 8px 0 0; line-height: 1.6; }
+  .error { min-height: 22px; margin: 12px 0 0; font-size: 14px; color: var(--error); }
+  .submit-btn {
+    width: 100%; height: 56px; margin-top: 8px; border: 0; border-radius: 16px;
+    background: var(--ink); color: var(--cream); font-size: 17px; font-weight: 700; cursor: pointer;
+  }
+  .submit-btn:disabled { opacity: .55; cursor: default; }
+  .done { padding: 28px 0 8px; text-align: center; }
+  .done h2 { margin-bottom: 10px; }
+  .done p { margin: 0 0 22px; font-size: 15px; color: var(--ink-2); }
+  .done .submit-btn { margin-top: 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="brand">
+    <span class="wordmark">ONEL</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-media">
+        <img id="heroImg" src="assets/hero-main.webp" alt="ONEL 선물 패키지와 목걸이 박스" width="2000" height="1550">
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow" id="heroEyebrow">1월 중순 오픈 · 단 7점 한정 판매</p>
+        <h1 id="heroTitle">흔한 브랜드 제품 말고,<br>내 체형에 꼭 맞춘 솔리테어 다이아 목걸이</h1>
+        <p class="hero-sub" id="heroSub">누구에게나 똑같은 기성품은 그만.<br>나의 비율에 맞춘 길이·모양·컬러로 완성하는<br>14K 랩그로운 다이아몬드 목걸이, 59만 원부터.</p>
+        <ul class="chips" aria-label="제품 요약">
+          <li>14K</li>
+          <li>0.3·0.5·1캐럿</li>
+          <li>랩그로운 다이아몬드</li>
+          <li>IGI 감정</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section alt" aria-labelledby="specTitle">
+      <h2 id="specTitle">제품 정보</h2>
+      <p class="lead">IGI 감정을 받은 랩그로운 다이아몬드를 세팅하고, 10년 이상 경력의 전문 세공업체가 제작합니다.</p>
+      <dl class="specs">
+        <div><dt>제품</dt><dd>14K 랩그로운 다이아몬드 목걸이</dd></div>
+        <div><dt>다이아몬드</dt><dd>랩그로운 다이아몬드, IGI 감정</dd></div>
+        <div><dt>금 함량</dt><dd>14K 골드 (종로 XRF 검사 : 귀금속 성분/ 함량 검사 2회)</dd></div>
+        <div><dt>제작</dt><dd>10년 이상 경력의 전문 세공업체</dd></div>
+        <div><dt>수량</dt><dd>1차 7점 한정</dd></div>
+      </dl>
+      <h3 class="sub-title">사이즈별 가격</h3>
+      <ul class="sizes">
+        <li class="size">
+          <img src="assets/size-03ct.webp" alt="옐로우 골드 체인에 매달린 0.3캐럿 랩그로운 다이아몬드 목걸이" loading="lazy">
+          <span class="size-carat">0.3캐럿</span>
+          <span class="size-price">59만원</span>
+        </li>
+        <li class="size">
+          <img src="assets/size-05ct.webp" alt="로즈 골드 체인에 매달린 0.5캐럿 랩그로운 다이아몬드 목걸이" loading="lazy">
+          <span class="size-carat">0.5캐럿</span>
+          <span class="size-price">72만원</span>
+        </li>
+        <li class="size">
+          <img src="assets/size-1ct.webp" alt="화이트 골드 체인에 매달린 1캐럿 랩그로운 다이아몬드 목걸이" loading="lazy">
+          <span class="size-carat">1캐럿</span>
+          <span class="size-price">95만원</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section dark" aria-labelledby="customTitle">
+      <h2 id="customTitle">체형과 피부톤에 맞춘 맞춤 제작</h2>
+      <p class="lead">체형과 피부톤에 따라 14K 다이아 목걸이의 길이, 컬러, 캐럿 크기를 제안해 드려요. 그 제안에 맞춰 솔리테어 디자인을 맞춤 제작해 드립니다.</p>
+      <div class="wear-collage">
+        <img src="assets/wear-13.jpg" alt="베이지 니트와 블루 셔츠에 착용한 다이아 목걸이" loading="lazy">
+        <img src="assets/wear-14.jpg" alt="화이트 가디건에 착용한 다이아 목걸이" loading="lazy">
+        <img src="assets/wear-15.jpg" alt="로즈 골드 체인 다이아 목걸이 클로즈업" loading="lazy">
+        <img src="assets/wear-16.jpg" alt="네이비 가디건에 착용한 다이아 목걸이" loading="lazy">
+        <img src="assets/wear-17.jpg" alt="아이보리 가디건에 착용한 다이아 목걸이" loading="lazy">
+      </div>
+      <ul class="tags" aria-label="맞춤 항목">
+        <li>길이</li>
+        <li>컬러</li>
+        <li>캐럿 크기</li>
+        <li>솔리테어 디자인</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="certTitle">
+      <h2 id="certTitle">인증서로 확인하세요</h2>
+      <p class="lead">다이아몬드는 IGI 랩그로운 감정서로, 금 함량은 한국귀금속보석감정원 검사로 확인합니다.</p>
+      <div class="certs">
+        <figure>
+          <img src="assets/cert-igi.webp" alt="IGI 랩그로운 다이아몬드 감정서 봉투" loading="lazy">
+          <figcaption>IGI 랩그로운 다이아몬드 감정서</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/cert-gold-purity.png" alt="한국귀금속보석감정원 순도 확인 문서" loading="lazy">
+          <figcaption>14K 금 함량 검사 (종로 XRF 검사 : 귀금속 성분/ 함량 검사 2회)</figcaption>
+        </figure>
+      </div>
+      <p class="note">이 다이아몬드는 랩그로운(실험실에서 키운) 다이아몬드이며, 천연 다이아몬드가 아닙니다.</p>
+    </section>
+
+    <section class="section alt" aria-labelledby="buyTitle">
+      <h2 id="buyTitle">구매 안내</h2>
+      <p class="lead">사전알림을 신청하시면 와디즈 오픈 소식과 1차 7점 안내를 가장 먼저 받아보실 수 있습니다.</p>
+      <ul class="info-list">
+        <li><span>가격</span><span>59만원 – 95만원 (사이즈별)</span></li>
+        <li><span>수량</span><span>1차 7점 한정</span></li>
+        <li><span>일정</span><span>1월 중순 오픈 예정<br>2월 중순 배송 예정</span></li>
+      </ul>
+      <p class="note">배송, 교환, 수리 기준은 펀딩 오픈 전에 이 페이지에 먼저 안내합니다.</p>
+    </section>
+
+    <section class="closing" aria-labelledby="closeTitle">
+      <h2 id="closeTitle">첫 1캐럿, 오픈 소식을 먼저 받아보세요</h2>
+      <p>연락처는 사전알림과 오픈 안내에만 사용합니다.</p>
+    </section>
+  </main>
+
+  <footer>
+    ONEL · 14K 랩그로운 다이아몬드 목걸이<br>
+    사전알림 신청 연락처는 오픈 안내 목적으로만 사용합니다.
+  </footer>
+</div>
+
+<!-- Floating CTA: always visible at the bottom of the screen -->
+<div class="cta-bar">
+  <button type="button" class="cta-btn" id="openSheet" aria-haspopup="dialog" aria-controls="sheet">
+    단 7점, 오픈 알림 먼저 받기
+    <small>7점 소진 시 1차 마감</small>
+  </button>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- Bottom sheet form -->
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="grip" aria-hidden="true"></div>
+
+  <div id="formView">
+    <div class="sheet-head">
+      <div>
+        <h2 id="sheetTitle">사전알림 신청</h2>
+        <p>와디즈 오픈 소식과 1차 7점 안내를 선택하신 방법으로 가장 먼저 보내드려요.</p>
+      </div>
+      <button type="button" class="close-btn" id="closeSheet" aria-label="닫기">×</button>
+    </div>
+
+    <form id="leadForm" novalidate>
+      <fieldset>
+        <legend>지금 마음에 가장 가까운 것은 무엇인가요?</legend>
+        <label class="opt"><input type="radio" name="reason" value="gift_mom"> 엄마께 드리고 싶어요</label>
+        <label class="opt"><input type="radio" name="reason" value="own_first"> 내가 고른 첫 다이아를 갖고 싶어요</label>
+        <label class="opt"><input type="radio" name="reason" value="postponed_self"> 아이 키우며 미뤄둔 내 선물을 하고 싶어요</label>
+        <label class="opt"><input type="radio" name="reason" value="other"> 다른 이유예요</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>연락 받을 방법을 골라 주세요</legend>
+        <div class="chip-grid">
+          <label class="opt"><input type="radio" name="contactType" value="phone"> 휴대폰</label>
+          <label class="opt"><input type="radio" name="contactType" value="instagram"> 인스타그램</label>
+          <label class="opt"><input type="radio" name="contactType" value="email"> 이메일</label>
+          <label class="opt"><input type="radio" name="contactType" value="kakao"> 카카오톡</label>
+        </div>
+      </fieldset>
+
+      <label class="field-label" for="contactValue" id="contactLabel">연락처</label>
+      <input class="field-input" id="contactValue" name="contactValue" type="text" placeholder="먼저 연락 방법을 골라 주세요" autocomplete="off" disabled>
+
+      <label class="consent">
+        <input type="checkbox" id="consent" name="consent">
+        <span>[필수] 개인정보 수집·이용에 동의합니다</span>
+      </label>
+      <details>
+        <summary>수집 항목과 이용 목적 보기</summary>
+        <p>수집 항목: 신청 이유, 연락 방법과 연락처(휴대폰 번호, 인스타그램 계정, 이메일, 카카오톡 계정 중 선택한 1개)<br>이용 목적: 사전알림 및 오픈 안내 연락<br>보관 기간: 목적 달성 후 지체 없이 파기</p>
+      </details>
+
+      <p class="error" id="formError" role="alert"></p>
+      <button type="submit" class="submit-btn" id="submitBtn">사전알림 신청 완료</button>
+    </form>
+  </div>
+
+  <div id="doneView" class="done" hidden>
+    <h2>신청이 완료됐어요</h2>
+    <p>오픈 소식을 가장 먼저 알려드릴게요.</p>
+    <button type="button" class="submit-btn" id="doneClose">닫기</button>
+  </div>
+</section>
+
+<script>
+  // Apps Script 웹앱 URL을 넣으면 신청 내용이 시트에 저장됩니다. 비워두면 저장되지 않으니 광고 집행 전 반드시 설정하세요.
+  const FORM_ENDPOINT = '';
+
+  // 광고 URL의 ?t= 값에 따라 첫 화면 로망을 바꿉니다. a: 5060 엄마 / b: 2030 나 / c: 아이 키우는 엄마
+  const TARGETS = {
+    a: {
+      eyebrow: '1월 중순 오픈 · 단 7점 한정 판매',
+      title: '흔한 브랜드 제품 말고,\n내 체형에 꼭 맞춘 솔리테어 다이아 목걸이',
+      sub: '누구에게나 똑같은 기성품은 그만.\n나의 비율에 맞춘 길이·모양·컬러로 완성하는\n14K 랩그로운 다이아몬드 목걸이, 59만 원부터.',
+      img: 'assets/hero-main.webp',
+      alt: 'ONEL 선물 패키지와 목걸이 박스',
+      pos: '50% 50%'
+    },
+    b: {
+      eyebrow: '나를 위한 첫 1캐럿',
+      title: '내 첫 다이아는 내가 고른다',
+      sub: '특별한 날을 기다리지 않고, 내 기준으로 고르는 하나. 매일 입는 옷에도 어울리는 크기로.',
+      img: 'assets/hero-main.webp',
+      alt: 'ONEL 선물 패키지와 목걸이 박스',
+      pos: '50% 50%'
+    },
+    c: {
+      eyebrow: '오늘은 나를 위한 시간',
+      title: '오늘은 엄마 말고, 나',
+      sub: '아이를 보내고 거울 앞에 선 아침, 누구 엄마가 아닌 나로 돌아가는 잠깐의 시간. 14K 랩그로운 다이아몬드 목걸이, 59만원부터.',
+      img: 'assets/hero-main.webp',
+      alt: 'ONEL 선물 패키지와 목걸이 박스',
+      pos: '50% 50%'
+    }
+  };
+
+  const params = new URLSearchParams(location.search);
+  const targetKey = TARGETS[params.get('t')] ? params.get('t') : 'a';
+  const target = TARGETS[targetKey];
+
+  document.getElementById('heroEyebrow').textContent = target.eyebrow;
+  document.getElementById('heroTitle').textContent = target.title;
+  document.getElementById('heroSub').textContent = target.sub;
+  const heroImg = document.getElementById('heroImg');
+  heroImg.src = target.img;
+  heroImg.alt = target.alt;
+  heroImg.style.objectPosition = target.pos;
+
+  // Sheet controls
+  const sheet = document.getElementById('sheet');
+  const overlay = document.getElementById('overlay');
+  const openBtn = document.getElementById('openSheet');
+  const form = document.getElementById('leadForm');
+  const contactInput = document.getElementById('contactValue');
+  const contactLabel = document.getElementById('contactLabel');
+  const errorEl = document.getElementById('formError');
+  const submitBtn = document.getElementById('submitBtn');
+  const formView = document.getElementById('formView');
+  const doneView = document.getElementById('doneView');
+
+  function openSheet() {
+    sheet.classList.add('is-open');
+    overlay.classList.add('is-open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-locked');
+    setTimeout(() => form.querySelector('input[name="reason"]').focus(), 300);
+  }
+
+  function closeSheet() {
+    sheet.classList.remove('is-open');
+    overlay.classList.remove('is-open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-locked');
+    openBtn.focus();
+  }
+
+  openBtn.addEventListener('click', openSheet);
+  document.getElementById('closeSheet').addEventListener('click', closeSheet);
+  document.getElementById('doneClose').addEventListener('click', closeSheet);
+  overlay.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sheet.classList.contains('is-open')) closeSheet();
+  });
+
+  // Phone number: digits only, formatted as 010-0000-0000
+  function formatPhone(value) {
+    const d = value.replace(/\D/g, '').slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length < 8) return d.slice(0, 3) + '-' + d.slice(3);
+    return d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+  }
+
+  // 연락 방법별 안내 문구, 입력 규칙, 저장 형식
+  const CONTACT_TYPES = {
+    phone: {
+      label: '휴대폰 번호',
+      placeholder: '010-0000-0000',
+      inputType: 'tel',
+      inputmode: 'numeric',
+      autocomplete: 'tel',
+      maxlength: 13,
+      normalize: (v) => formatPhone(v),
+      valid: (v) => /^01[016789]\d{7,8}$/.test(v.replace(/\D/g, '')),
+      error: '휴대폰 번호를 정확히 입력해 주세요.'
+    },
+    instagram: {
+      label: '인스타그램 계정',
+      placeholder: '아이디를 입력해 주세요 (@ 없이 입력해도 돼요)',
+      inputType: 'text',
+      inputmode: 'text',
+      autocomplete: 'off',
+      maxlength: 31,
+      normalize: (v) => v.trim().replace(/^@/, ''),
+      valid: (v) => /^[A-Za-z0-9._]{1,30}$/.test(v),
+      error: '인스타그램 아이디는 영문, 숫자, 마침표(.), 밑줄(_)만 쓸 수 있어요.'
+    },
+    email: {
+      label: '이메일',
+      placeholder: 'name@example.com',
+      inputType: 'email',
+      inputmode: 'email',
+      autocomplete: 'email',
+      maxlength: 254,
+      normalize: (v) => v.trim(),
+      valid: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+      error: '이메일 주소를 정확히 입력해 주세요.'
+    },
+    kakao: {
+      label: '카카오톡 계정',
+      placeholder: '카카오톡 아이디를 입력해 주세요',
+      inputType: 'text',
+      inputmode: 'text',
+      autocomplete: 'off',
+      maxlength: 30,
+      normalize: (v) => v.trim(),
+      valid: (v) => v.length >= 2 && v.length <= 30,
+      error: '카카오톡 계정을 정확히 입력해 주세요.'
+    }
+  };
+
+  function selectedContactType() {
+    const checked = form.querySelector('input[name="contactType"]:checked');
+    return checked ? checked.value : null;
+  }
+
+  function applyContactType(type) {
+    const cfg = CONTACT_TYPES[type];
+    contactInput.value = '';
+    contactInput.disabled = false;
+    contactInput.type = cfg.inputType;
+    contactInput.placeholder = cfg.placeholder;
+    contactInput.setAttribute('inputmode', cfg.inputmode);
+    contactInput.setAttribute('autocomplete', cfg.autocomplete);
+    contactInput.maxLength = cfg.maxlength;
+    contactLabel.textContent = cfg.label;
+  }
+
+  function resetContactField() {
+    contactInput.value = '';
+    contactInput.disabled = true;
+    contactInput.placeholder = '먼저 연락 방법을 골라 주세요';
+    contactLabel.textContent = '연락처';
+  }
+
+  form.querySelectorAll('input[name="contactType"]').forEach((radio) => {
+    radio.addEventListener('change', () => applyContactType(radio.value));
+  });
+
+  contactInput.addEventListener('input', () => {
+    if (selectedContactType() === 'phone') {
+      contactInput.value = formatPhone(contactInput.value);
+    }
+  });
+
+  function showError(message) {
+    errorEl.textContent = message;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showError('');
+
+    const reason = form.querySelector('input[name="reason"]:checked');
+    const contactType = selectedContactType();
+    const consent = document.getElementById('consent').checked;
+
+    if (!reason) return showError('지금 마음에 가장 가까운 이유를 골라 주세요.');
+    if (!contactType) return showError('연락 받을 방법을 골라 주세요.');
+
+    const cfg = CONTACT_TYPES[contactType];
+    const contactValue = cfg.normalize(contactInput.value);
+    if (!contactValue || !cfg.valid(contactValue)) return showError(cfg.error);
+    if (!consent) return showError('개인정보 수집·이용에 동의해 주세요.');
+
+    const payload = {
+      submittedAt: new Date().toISOString(),
+      target: targetKey,
+      reason: reason.value,
+      contactType: contactType,
+      contactValue: contactValue,
+      utm_source: params.get('utm_source') || '',
+      utm_campaign: params.get('utm_campaign') || '',
+      utm_content: params.get('utm_content') || '',
+      page: location.pathname,
+      referrer: document.referrer || ''
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '신청하는 중...';
+
+    try {
+      if (FORM_ENDPOINT) {
+        // no-cors: Apps Script 웹앱은 응답을 읽을 수 없어도 전송은 완료됩니다.
+        await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } else {
+        console.warn('FORM_ENDPOINT가 비어 있어 신청이 저장되지 않았습니다. 대상:', payload.target, '이유:', payload.reason);
+      }
+
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead', { content_category: targetKey });
+      }
+
+      formView.hidden = true;
+      doneView.hidden = false;
+      form.reset();
+      resetContactField();
+    } catch (err) {
+      showError('전송에 실패했어요. 잠시 후 다시 시도해 주세요.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = '사전알림 신청 완료';
+    }
+  });
+</script>
+</body>
+</html>

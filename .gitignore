@@ -1,0 +1,4 @@
+# 배포에서 제외할 파일 (로컬 작업용)
+ad-links.md
+apps-script/
+.DS_Store
