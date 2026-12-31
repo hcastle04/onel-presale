@@ -386,14 +386,15 @@
 
   // 방문자 행동 기록. 방문마다 임의 번호만 붙이고 연락처 내용은 보내지 않습니다. 같은 행동은 방문당 한 번만 기록합니다.
   const visitId = Math.random().toString(36).slice(2, 10);
-  const visitStart = Date.now();
+  let visibleSince = document.visibilityState === 'hidden' ? null : Date.now();
+  let visibleMs = 0;
   const tracked = new Set();
   let eventQueue = [];
   let flushTimer = null;
   let maxScroll = 0;
 
   function track(action, detail = '') {
-    const key = action === '신청 오류' ? action + detail : action;
+    const key = action === '신청 오류' || action === '나감' ? action + detail : action;
     if (!FORM_ENDPOINT || tracked.has(key)) return;
     tracked.add(key);
     eventQueue.push({ action, detail, at: Date.now() });
@@ -429,15 +430,24 @@
     if (maxScroll >= 90) track('끝까지 봄');
   }
 
+  // 화면을 벗어날 때마다 그때까지 실제로 본 시간을 남깁니다. 다시 돌아오면 이어서 잽니다.
   function trackLeave() {
-    track('나감', `${Math.round((Date.now() - visitStart) / 1000)}초 머묾, 화면 ${maxScroll}%까지 봄`);
+    if (visibleSince !== null) {
+      visibleMs += Date.now() - visibleSince;
+      visibleSince = null;
+      track('나감', `${Math.round(visibleMs / 1000)}초 머묾, 화면 ${maxScroll}%까지 봄`);
+    }
     flushEvents();
   }
 
   track('방문');
+  trackScroll();
   addEventListener('scroll', trackScroll, { passive: true });
   addEventListener('pagehide', trackLeave);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') trackLeave(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') trackLeave();
+    else if (visibleSince === null) visibleSince = Date.now();
+  });
 
   // Sheet controls
   const sheet = document.getElementById('sheet');
